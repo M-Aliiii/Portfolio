@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/iambcu/Desktop/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(pdftotext \"/Users/iambcu/Desktop/AhsanCV 3.33.56 pm.pdf\" -)",
+      "Bash(pip3 install *)",
+      "Bash(python3)",
+      "Bash(open /Users/iambcu/Desktop/Ali/index.html)",
+      "Bash(mkdir -p /Users/iambcu/Desktop/AliDark)",
+      "Bash(cp /Users/iambcu/Desktop/Ali/photo.jpg /Users/iambcu/Desktop/AliDark/photo.jpg)",
+      "Bash(open /Users/iambcu/Desktop/AliDark/index.html)"
+    ]
+  }
+}

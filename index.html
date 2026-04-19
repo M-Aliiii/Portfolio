@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Ali Ahsan — Design Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8643A;
+      --orange-light: #ff7d52;
+      --orange-dim: rgba(232,100,58,.15);
+      --bg: #111111;
+      --bg2: #181818;
+      --bg3: #1f1f1f;
+      --card: #1c1c1c;
+      --border: rgba(255,255,255,.07);
+      --text: #f0f0f0;
+      --muted: #888;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 4px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 64px;
+      background: rgba(17,17,17,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--white);
+    }
+    .logo em { color: var(--orange); font-style: normal; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .3px;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: .3px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 64px 80px;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* big blurred circle accent */
+    #hero::before {
+      content: '';
+      position: absolute;
+      left: -200px; top: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(232,100,58,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .eyebrow-line {
+      width: 40px; height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+    .hero-eyebrow span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .hero-left h1 .accent { color: var(--orange); }
+
+    .hero-title-sub {
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: -0.5px;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: #666;
+      max-width: 440px;
+      line-height: 1.8;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,.15);
+      color: var(--muted);
+      padding: 13px 34px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* quick info chips */
+    .hero-chips {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 44px;
+    }
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 7px 16px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .chip .dot {
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+
+    /* hero photo */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-container {
+      position: relative;
+      width: 400px;
+      height: 500px;
+    }
+
+    /* decorative bracket/frame */
+    .photo-frame {
+      position: absolute;
+      inset: -16px;
+      border: 2px solid var(--orange);
+      border-radius: 200px;
+      opacity: .25;
+    }
+    .photo-frame2 {
+      position: absolute;
+      inset: -32px;
+      border: 1px solid var(--orange);
+      border-radius: 220px;
+      opacity: .1;
+    }
+
+    .photo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 200px;
+      display: block;
+      filter: grayscale(20%);
+    }
+
+    /* floating stat cards */
+    .stat-float {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+    .stat-float h4 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+    }
+    .stat-float p {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .sf-left  { left: -50px; bottom: 120px; }
+    .sf-right { right: -40px; top: 100px; }
+
+    /* role tag */
+    .role-tag {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: #fff;
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: tick 30s linear infinite;
+    }
+    .ticker span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ticker span em {
+      color: var(--orange);
+      font-style: normal;
+      font-size: 0.55rem;
+    }
+    @keyframes tick {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 100px 64px; }
+    .s-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .s-label span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .s-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .s-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: var(--white);
+      margin-bottom: 56px;
+      line-height: 1.1;
+    }
+    .s-title em { color: var(--orange); font-style: normal; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .about-left p {
+      color: #666;
+      line-height: 1.85;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .astat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .astat h3 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .astat p { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-top: 6px; }
+
+    /* skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .skill-tag:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* licenses */
+    .licenses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .lic-pill {
+      background: var(--orange-dim);
+      color: var(--orange);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+    .exp-list { display: flex; flex-direction: column; gap: 2px; }
+
+    .exp-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color .25s;
+    }
+    .exp-item:hover { border-color: rgba(232,100,58,.4); }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 36px;
+      cursor: pointer;
+      gap: 20px;
+    }
+    .exp-header-left { display: flex; align-items: center; gap: 20px; }
+    .exp-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--orange);
+      background: var(--orange-dim);
+      border-radius: 6px;
+      padding: 4px 10px;
+      letter-spacing: 1px;
+    }
+    .exp-title-block {}
+    .exp-role { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+    .exp-company { font-size: 0.82rem; color: var(--muted); }
+    .exp-period {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange);
+      background: var(--orange-dim);
+      padding: 5px 14px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .exp-body {
+      padding: 0 36px 28px;
+      border-top: 1px solid var(--border);
+      margin-top: -2px;
+    }
+    .exp-body ul {
+      padding: 20px 0 0 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exp-body ul li {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.7;
+      padding-left: 18px;
+      position: relative;
+    }
+    .exp-body ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-size: 0.75rem;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color .25s, transform .25s;
+    }
+    .proj-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .proj-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 2px;
+    }
+    .proj-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.35; }
+    .proj-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .proj-tag {
+      background: var(--orange-dim);
+      color: var(--orange);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg); }
+    .edu-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: border-color .2s;
+    }
+    .edu-card:hover { border-color: var(--orange); }
+    .edu-year-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: .5px;
+    }
+    .edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .edu-uni { font-size: 0.83rem; color: var(--muted); }
+
+    /* ── CERTIFICATIONS ── */
+    #certs { background: var(--bg2); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: border-color .2s;
+    }
+    .cert-card:hover { border-color: var(--orange); }
+    .cert-icon {
+      width: 52px; height: 52px;
+      background: var(--orange-dim);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .cert-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .cert-card p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+      text-align: center;
+    }
+    #contact .s-title { margin-bottom: 16px; }
+    #contact > p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 52px;
+      line-height: 1.8;
+    }
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 36px;
+      min-width: 200px;
+      transition: border-color .2s, transform .2s;
+    }
+    .contact-box:hover { border-color: var(--orange); transform: translateY(-3px); }
+    .contact-box .icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .contact-box p { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .contact-box a { color: var(--white); font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: color .2s; }
+    .contact-box a:hover { color: var(--orange); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0c0c0c;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px;
+      font-size: 0.78rem;
+      color: #444;
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 16px 24px; }
+      nav ul { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 100px 24px 80px; text-align: center; }
+      .hero-right { order: -1; margin-bottom: 40px; }
+      .photo-container { width: 260px; height: 320px; }
+      .sf-left, .sf-right { display: none; }
+      .hero-btns { justify-content: center; }
+      .hero-chips { justify-content: center; }
+      section { padding: 70px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-stats { grid-template-columns: repeat(3,1fr); }
+      .proj-grid { grid-template-columns: 1fr; }
+      .edu-row { grid-template-columns: 1fr; }
+      .certs-grid { grid-template-columns: 1fr; }
+      .contact-row { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Ali<em>.</em></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:muhammad.ahsan@cat.com" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span>Design Engineer · Automation · AI</span>
+      </div>
+
+      <h1>
+        MUHAMMAD<br/>
+        ALI <span class="accent">AHSAN</span>
+      </h1>
+      <p class="hero-title-sub">Design Engineer @ Caterpillar Inc.</p>
+      <p class="hero-desc">
+        Bridging industrial automation and artificial intelligence — from PLC-based machine autonomy for underground mining equipment to AI-powered applications. Based in Tasmania, Australia.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+
+      <div class="hero-chips">
+        <div class="chip"><div class="dot"></div> Burnie, Tasmania AU</div>
+        <div class="chip"><div class="dot"></div> Open to Opportunities</div>
+        <div class="chip"><div class="dot"></div> Professional Engineer</div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-container">
+        <div class="photo-frame"></div>
+        <div class="photo-frame2"></div>
+        <img src="photo.jpg" alt="Muhammad Ali Ahsan" />
+        <div class="stat-float sf-left">
+          <h4>6+</h4>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat-float sf-right">
+          <h4>4</h4>
+          <p>Certifications</p>
+        </div>
+        <div class="role-tag">⚡ Design Engineer — Caterpillar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>PLC Programming <em>✦</em></span>
+      <span>Machine Autonomy <em>✦</em></span>
+      <span>SCADA / HMI <em>✦</em></span>
+      <span>Python <em>✦</em></span>
+      <span>Creo CAD <em>✦</em></span>
+      <span>CAN Protocol <em>✦</em></span>
+      <span>MATLAB <em>✦</em></span>
+      <span>Artificial Intelligence <em>✦</em></span>
+      <span>Electrical Harness <em>✦</em></span>
+      <span>FMEA / STPA <em>✦</em></span>
+      <span>LabVIEW <em>✦</em></span>
+      <span>Control Systems <em>✦</em></span>
+      <!-- duplicate -->
+      <span>PLC Programming <em>✦</em></span>
+      <span>Machine Autonomy <em>✦</em></span>
+      <span>SCADA / HMI <em>✦</em></span>
+      <span>Python <em>✦</em></span>
+      <span>Creo CAD <em>✦</em></span>
+      <span>CAN Protocol <em>✦</em></span>
+      <span>MATLAB <em>✦</em></span>
+      <span>Artificial Intelligence <em>✦</em></span>
+      <span>Electrical Harness <em>✦</em></span>
+      <span>FMEA / STPA <em>✦</em></span>
+      <span>LabVIEW <em>✦</em></span>
+      <span>Control Systems <em>✦</em></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="s-label"><span>About Me</span></div>
+    <div class="about-grid">
+      <div class="about-left">
+        <h2 class="s-title">Engineer by training.<br/><em>Innovator</em> by nature.</h2>
+        <p>
+          I'm a highly motivated engineer with a dual expertise in electrical engineering and artificial intelligence. My career spans industrial automation, autonomous systems, vehicle electrics, and AI application development across Australia, UK, and Pakistan.
+        </p>
+        <p>
+          Currently at Caterpillar Inc., I develop and integrate hardware and control systems for machine autonomy on underground hard rock mining LHD loaders and mining trucks — combining PLC-based electronic controllers, sensors, actuators, and communication protocols.
+        </p>
+        <p>
+          I thrive at the intersection of hardware and software, turning complex system requirements into reliable, compliant, and high-performance engineering solutions.
+        </p>
+        <div class="about-stats">
+          <div class="astat"><h3>6+</h3><p>Years in Industry</p></div>
+          <div class="astat"><h3>5</h3><p>Companies</p></div>
+          <div class="astat"><h3>4</h3><p>Certifications</p></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:20px;">Technical Skills</p>
+        <div class="skills-grid">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">PLC Programming</span>
+          <span class="skill-tag">Ladder Logic</span>
+          <span class="skill-tag">Step 7</span>
+          <span class="skill-tag">HMI / SCADA</span>
+          <span class="skill-tag">TIA Portal</span>
+          <span class="skill-tag">PID Control</span>
+          <span class="skill-tag">Arduino</span>
+          <span class="skill-tag">MATLAB / Simulink</span>
+          <span class="skill-tag">Power Factory</span>
+          <span class="skill-tag">Proteus</span>
+          <span class="skill-tag">Creo CAD</span>
+          <span class="skill-tag">LabVIEW</span>
+          <span class="skill-tag">CANalyzer</span>
+          <span class="skill-tag">CAN Protocol</span>
+          <span class="skill-tag">USB Protocol</span>
+          <span class="skill-tag">PCB Design</span>
+          <span class="skill-tag">Electrical Harness</span>
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">FMEA / STPA</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Deep Learning (CNN)</span>
+        </div>
+
+        <p style="font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-top:36px;margin-bottom:14px;">Licenses &amp; Tickets</p>
+        <div class="licenses">
+          <span class="lic-pill">HR Manual Licence</span>
+          <span class="lic-pill">Forklift (LF)</span>
+          <span class="lic-pill">White Card</span>
+          <span class="lic-pill">WWVP</span>
+          <span class="lic-pill">MSIC</span>
+          <span class="lic-pill">First Aid Certificate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="s-label"><span>Work History</span></div>
+    <h2 class="s-title">Professional <em>Experience</em></h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">01</span>
+            <div class="exp-title-block">
+              <div class="exp-role">Design Engineer — Automation System</div>
+              <div class="exp-company">Caterpillar Inc. &bull; Burnie, TAS, Australia</div>
+            </div>
+          </div>
+          <span class="exp-period">Dec 2024 — Current</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Develop &amp; integrate hardware and control systems for Machine Autonomy on underground hard rock mining LHD Loaders and Mining Trucks, including isolation, remote control, machine health &amp; tire monitoring.</li>
+            <li>Collaborate with cross-functional teams to integrate PLC-based electronic controllers, sensors, and actuators into machine control systems.</li>
+            <li>Define and document system functionality, performance requirements, and integration specifications.</li>
+            <li>Conduct proactive FMEA and STPA evaluations to identify and mitigate potential system failures.</li>
+            <li>Define communication protocols ensuring interoperability between standalone subsystems.</li>
+            <li>Diagnose and resolve integration and interoperability challenges between technology products and base machine systems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">02</span>
+            <div class="exp-title-block">
+              <div class="exp-role">Electrical Trade Worker</div>
+              <div class="exp-company">Mader International Pty Ltd &bull; Penguin, TAS, Australia</div>
+            </div>
+          </div>
+          <span class="exp-period">Aug 2024 — Nov 2024</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Designed, interpreted, and implemented electrical schematics for special vehicles including ambulances.</li>
+            <li>Used AutoCAD to create and modify detailed drawings for special vehicle projects.</li>
+            <li>Designed and assembled wiring looms; installed electrical components per technical specifications.</li>
+            <li>Conducted rigorous testing and troubleshooting ensuring compliance with AS3000, AS/NZS, ISO, and IEC guidelines.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">03</span>
+            <div class="exp-title-block">
+              <div class="exp-role">Production Technician</div>
+              <div class="exp-company">Stramit Corporation Pty Ltd &bull; Perth, WA, Australia</div>
+            </div>
+          </div>
+          <span class="exp-period">Jun 2023 — Feb 2024</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Monitored, operated, and set up roll-forming machines for steel building products.</li>
+            <li>Operated overhead cranes for loading and unloading coils.</li>
+            <li>Conducted routine quality inspections and performed troubleshooting tasks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">04</span>
+            <div class="exp-title-block">
+              <div class="exp-role">Electrical Trade Assistant</div>
+              <div class="exp-company">Aston Automotive &bull; Birmingham, UK</div>
+            </div>
+          </div>
+          <span class="exp-period">Dec 2021 — Mar 2023</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Assisted in installation of electrical harnesses, lighting, audio, and navigation systems per schematic diagrams.</li>
+            <li>Diagnosed and troubleshot electrical issues in vehicles; assisted in wiring and soldering of connections.</li>
+            <li>Participated in quality control inspections and maintained accurate records of all electrical work.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">05</span>
+            <div class="exp-title-block">
+              <div class="exp-role">Validation Engineer</div>
+              <div class="exp-company">Millat Tractors Limited &bull; Lahore, Pakistan</div>
+            </div>
+          </div>
+          <span class="exp-period">Apr 2020 — Sep 2021</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Prepared Project Validation Plans and participated in validation programs for manufacturing facilities.</li>
+            <li>Ran and tested software releases on tractors (MF 385 4WD, MF 260, MF XTRA) for smooth operation.</li>
+            <li>Updated Engine Control Module (ECM) using CAN protocol; enhanced facility safety by upgrading AIS.</li>
+            <li>Operated machines on autonomous mode to validate functionality and adherence to safety protocols.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-header-left">
+            <span class="exp-number">06</span>
+            <div class="exp-title-block">
+              <div class="exp-role">System Control Engineer</div>
+              <div class="exp-company">Marco Fit Manufacturing &bull; Rawalpindi, Pakistan</div>
+            </div>
+          </div>
+          <span class="exp-period">Mar 2019 — Feb 2020</span>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li>Designed, developed, and implemented PLC/SCADA control systems for PVC pipe production lines.</li>
+            <li>Implemented LADDER logic, HMI applications, and spearheaded commissioning of a new automation plant.</li>
+            <li>Provided EI&amp;C engineering expertise and authored comprehensive technical documentation.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="s-label"><span>My Work</span></div>
+    <h2 class="s-title">Featured <em>Projects</em></h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <p class="proj-num">01 / PROJECT</p>
+        <h3>Web App for Emotion Recognition</h3>
+        <p>Built a CNN-based web application for real-time facial emotion recognition. Preprocessed large facial image datasets, trained a classification model, and deployed via Flask for live inference.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">CNN</span>
+          <span class="proj-tag">Flask</span>
+          <span class="proj-tag">AI / ML</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-num">02 / PROJECT</p>
+        <h3>Foldable 3D Printer</h3>
+        <p>Designed a unique wooden-frame foldable 3D printer for a university engineering lab. Integrated Creo CAD, Slicer 3D for G-code generation, and real-time monitoring with error detection and temperature control.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Creo CAD</span>
+          <span class="proj-tag">3D Slicer</span>
+          <span class="proj-tag">Hardware Design</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-num">03 / PROJECT</p>
+        <h3>Smart Traffic Control System</h3>
+        <p>Engineered a microcontroller-based adaptive traffic system with real-time sensor integration and dynamic signal-timing algorithms to optimise urban traffic flow.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Microcontrollers</span>
+          <span class="proj-tag">Sensors</span>
+          <span class="proj-tag">Algorithms</span>
+          <span class="proj-tag">Embedded</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="s-label"><span>Academic Background</span></div>
+    <h2 class="s-title"><em>Education</em></h2>
+    <div class="edu-row">
+      <div class="edu-card">
+        <span class="edu-year-badge">2023</span>
+        <p class="edu-degree">Master of Science — Artificial Intelligence</p>
+        <p class="edu-uni">Birmingham City University &bull; Birmingham, United Kingdom</p>
+      </div>
+      <div class="edu-card">
+        <span class="edu-year-badge">2019</span>
+        <p class="edu-degree">Bachelor of Science — Electrical (Electronics) Engineering</p>
+        <p class="edu-uni">COMSATS University Islamabad &bull; Abbottabad, Pakistan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="s-label"><span>Credentials</span></div>
+    <h2 class="s-title">Certifications &amp; <em>Memberships</em></h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <h3>Professional Engineer</h3>
+          <p>Engineers Australia &bull; July 2023</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🎓</div>
+        <div>
+          <h3>Engineering Technologist</h3>
+          <p>Engineers Australia &bull; April 2024</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📋</div>
+        <div>
+          <h3>Registered Engineer</h3>
+          <p>Pakistan Engineering Council (PEC) &bull; March 2019</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚙️</div>
+        <div>
+          <h3>Certified Creo Parametric Expert</h3>
+          <p>Udemy &bull; March 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="s-label" style="justify-content:center;"><span>Get In Touch</span></div>
+    <h2 class="s-title" style="text-align:center;">Let's <em>Work</em> Together</h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto 52px;line-height:1.8;font-size:0.95rem;">
+      Whether it's machine autonomy, automation engineering, or AI-driven systems — I'd love to discuss how I can contribute to your team.
+    </p>
+    <div class="contact-row">
+      <div class="contact-box">
+        <div class="icon">✉️</div>
+        <p>Email</p>
+        <a href="mailto:muhammad.ahsan@cat.com">muhammad.ahsan@cat.com</a>
+      </div>
+      <div class="contact-box">
+        <div class="icon">📱</div>
+        <p>Phone</p>
+        <a href="tel:+61437988091">+61 437 988 091</a>
+      </div>
+      <div class="contact-box">
+        <div class="icon">📍</div>
+        <p>Location</p>
+        <a>Burnie, Tasmania, AU</a>
+      </div>
+      <div class="contact-box">
+        <div class="icon">💼</div>
+        <p>LinkedIn</p>
+        <a href="https://www.linkedin.com/in/maliahsan222/" target="_blank" rel="noopener">maliahsan222</a>
+      </div>
+    </div>
+    <a href="mailto:muhammad.ahsan@cat.com" class="btn-primary" style="font-size:1rem;padding:16px 44px;">Send Me a Message</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Muhammad Ali Ahsan &nbsp;·&nbsp; Design Engineer &amp; AI Specialist &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/maliahsan222/" target="_blank">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>
